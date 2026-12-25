@@ -1,6 +1,6 @@
 <div align="center">
 
-# show-me
+# ui-spec
 
 **A UI research skill for Claude Code and Codex: it looks at real products and hands you a spec, so you don't have to design the UI yourself.**
 
@@ -10,24 +10,24 @@ and writes a report your coding agent can build from, with the evidence next to 
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#install)
 [![Codex skill](https://img.shields.io/badge/Codex-skill-412991)](#install)
 [![Covers](https://img.shields.io/badge/covers-app%20%C2%B7%20web%20%C2%B7%20SaaS%20%C2%B7%20desktop%20%C2%B7%20CLI-lightgrey)](#usage)
-[![Skill language](https://img.shields.io/badge/skill%20text-Chinese-red)](skills/show-me/SKILL.md)
+[![Skill language](https://img.shields.io/badge/skill%20text-Chinese-red)](skills/ui-spec/SKILL.md)
 [![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 
 English · [简体中文](README.zh-CN.md)
 
-[Quick start](#quick-start) · [Usage](#usage) · [Evidence](#how-evidence-works) · [Skill](skills/show-me/SKILL.md)
+[Quick start](#quick-start) · [Usage](#usage) · [Evidence](#how-evidence-works) · [Skill](skills/ui-spec/SKILL.md)
 
 </div>
 
 <br>
 
-![First screen of a show-me report: the recommended layout for a multi-file download display, why it follows Homebrew, which conclusions are weak, and two decisions left to the user](assets/report.png)
+![First screen of a ui-spec report: the recommended layout for a multi-file download display, why it follows Homebrew, which conclusions are weak, and two decisions left to the user](assets/report.png)
 
 <sub>First screen of a real report, from the eval prompt "my CLI downloads several large files, how should progress look?". The agent ran six command-line tools before writing it. Reports come out in Chinese here because the prompt was Chinese.</sub>
 
 ## Contents
 
-- [Why show-me](#why-show-me)
+- [Why ui-spec](#why-ui-spec)
 - [Quick start](#quick-start)
 - [Install](#install)
 - [Usage](#usage)
@@ -37,11 +37,11 @@ English · [简体中文](README.zh-CN.md)
 - [Contributing](#contributing)
 - [License](#license)
 
-## Why show-me
+## Why ui-spec
 
 You are building something new and don't want to spend your energy on the UI. Mature products have already solved most of it. But ask an agent "what's the usual way to do this?" and it answers from memory, can't show you where that came from, and gives you three options to choose between.
 
-| Problem | What show-me does |
+| Problem | What ui-spec does |
 | --- | --- |
 | "Best practice" recalled from memory | Looks at the real interface first and writes the spec second; tutorials, search summaries and the model's memory count only as leads |
 | You can't tell fact from guess | Every spec line carries its evidence tier and a screenshot, run record or link; what it couldn't see is written as "not seen", and what it filled in is marked as inference |
@@ -54,15 +54,15 @@ It does not decide whether the product is worth building, set your prices or wri
 ## Quick start
 
 ```sh
-git clone https://github.com/xiatiandeairen/show-me.git
+git clone https://github.com/xiatiandeairen/ui-spec.git
 mkdir -p ~/.claude/skills
-ln -s "$PWD/show-me/skills/show-me" ~/.claude/skills/show-me
+ln -s "$PWD/ui-spec/skills/ui-spec" ~/.claude/skills/ui-spec
 ```
 
 Then, in a new Claude Code session:
 
 ```text
-/show-me I'm building a pricing page for a developer SaaS. What should it look like?
+/ui-spec I'm building a pricing page for a developer SaaS. What should it look like?
 ```
 
 The agent settles the scope, studies real products, and replies with the conclusion, what it couldn't see, what you need to decide, and the path to the report.
@@ -72,28 +72,28 @@ The agent settles the scope, studies real products, and replies with the conclus
 Requirements: an agent that can reach the web and take screenshots. What else it can use decides how strong the evidence gets: a browser for websites, a simulator or a phone for apps, a terminal for command-line tools. When something is missing, it falls back to public screenshots and recordings and says so in the report.
 
 ```sh
-git clone https://github.com/xiatiandeairen/show-me.git
+git clone https://github.com/xiatiandeairen/ui-spec.git
 mkdir -p ~/.claude/skills ~/.agents/skills
-ln -s "$PWD/show-me/skills/show-me" ~/.claude/skills/show-me   # Claude Code
-ln -s "$PWD/show-me/skills/show-me" ~/.agents/skills/show-me   # Codex
+ln -s "$PWD/ui-spec/skills/ui-spec" ~/.claude/skills/ui-spec   # Claude Code
+ln -s "$PWD/ui-spec/skills/ui-spec" ~/.agents/skills/ui-spec   # Codex
 ```
 
-The skill instructions ([`SKILL.md`](skills/show-me/SKILL.md)) are written in Chinese. Implicit invocation is turned off in both agents (`disable-model-invocation: true` in `SKILL.md`, `allow_implicit_invocation: false` in [`agents/openai.yaml`](skills/show-me/agents/openai.yaml)): it runs only when you call it.
+The skill instructions ([`SKILL.md`](skills/ui-spec/SKILL.md)) are written in Chinese. Implicit invocation is turned off in both agents (`disable-model-invocation: true` in `SKILL.md`, `allow_implicit_invocation: false` in [`agents/openai.yaml`](skills/ui-spec/agents/openai.yaml)): it runs only when you call it.
 
 ## Usage
 
-There is one entry, `/show-me`, followed by what you are building in plain words. The size of the report follows the size of the question.
+There is one entry, `/ui-spec`, followed by what you are building in plain words. The size of the report follows the size of the question.
 
 | You say (examples) | What happens |
 | --- | --- |
-| `/show-me a pricing page for a developer SaaS` | Picks mature products, operates their live pages, and specifies the page |
-| `/show-me the screen while recording is in progress, follow <product> only` | Follows that one product; separates "it doesn't have this" from "couldn't see how it does this", and brings in no other product |
-| `/show-me how should my CLI show download progress?` | Runs real command-line tools, including failures it causes on its own side, and answers only that question |
-| `/show-me … don't ask me anything along the way` | Assumes the most likely case and writes at the top what would change if the assumption is wrong |
+| `/ui-spec a pricing page for a developer SaaS` | Picks mature products, operates their live pages, and specifies the page |
+| `/ui-spec the screen while recording is in progress, follow <product> only` | Follows that one product; separates "it doesn't have this" from "couldn't see how it does this", and brings in no other product |
+| `/ui-spec how should my CLI show download progress?` | Runs real command-line tools, including failures it causes on its own side, and answers only that question |
+| `/ui-spec … don't ask me anything along the way` | Assumes the most likely case and writes at the top what would change if the assumption is wrong |
 
 When better evidence needs you (installing an app, signing in, paying, lending a phone), it finishes everything else first, then asks once: what to do, what that would show, and what is missing without it.
 
-Say where the report should go; otherwise it lands in `${XDG_DATA_HOME:-~/.local/share}/show-me/<topic>/`, one HTML file plus its screenshots.
+Say where the report should go; otherwise it lands in `${XDG_DATA_HOME:-~/.local/share}/ui-spec/<topic>/`, one HTML file plus its screenshots.
 
 ## What you get
 
@@ -122,7 +122,7 @@ These rules are instructions to the agent, not a program that enforces them. The
 
 ## What it runs
 
-show-me ships no scripts. The agent uses whatever your environment already has, such as web search, a browser, a simulator or a shell.
+ui-spec ships no scripts. The agent uses whatever your environment already has, such as web search, a browser, a simulator or a shell.
 
 - It visits public pages and may run the products it studies. Your prompt goes to your agent as usual, and search terms go to the search tool it uses.
 - On other people's products it only looks and walks through flows: no stress or destructive actions, no content left behind that affects others, no real personal information submitted.

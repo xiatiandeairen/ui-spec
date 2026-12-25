@@ -1,5 +1,5 @@
 interface:
-  display_name: "Show Me"
+  display_name: "UI Spec"
   short_description: "Study real product interfaces and deliver a UI spec with evidence for every decision"
 policy:
   allow_implicit_invocation: false
